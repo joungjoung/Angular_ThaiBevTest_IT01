@@ -1,0 +1,100 @@
+<div class="fixed inset-0 z-20 bg-slate-900/60" aria-hidden="true"></div>
+<section
+  class="fixed top-1/2 left-1/2 z-30 max-h-[min(88vh,720px)] w-[min(92vw,640px)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-lg bg-white text-[#172033] shadow-[0_24px_60px_rgb(15_23_42_/_24%)]"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Person Form"
+  tabindex="-1"
+  (keydown.escape)="closeDialog.emit()"
+>
+  @if (isViewMode() && person(); as currentPerson) {
+    <p class="px-4 pt-6 font-bold text-slate-600 sm:px-6">ID: {{ currentPerson.id }}</p>
+  }
+
+  <form
+    class="grid grid-cols-1 gap-[18px] px-4 pt-6 pb-6 sm:grid-cols-2 sm:px-6"
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
+    <label class="grid gap-2 font-bold text-slate-700">
+      <span>ชื่อ</span>
+      <input
+        class="w-full rounded-lg border border-slate-400 bg-white px-3 py-[11px] font-medium text-[#172033] disabled:bg-slate-50 disabled:text-slate-700 focus-visible:border-teal-700 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-teal-700/25"
+        type="text"
+        formControlName="firstname"
+        autocomplete="given-name"
+      />
+      @if (form.controls.firstname.touched && form.controls.firstname.invalid) {
+        <small class="font-bold text-[#b42318]">กรุณากรอกชื่อ</small>
+      }
+    </label>
+
+    <label class="grid gap-2 font-bold text-slate-700">
+      <span>สกุล</span>
+      <input
+        class="w-full rounded-lg border border-slate-400 bg-white px-3 py-[11px] font-medium text-[#172033] disabled:bg-slate-50 disabled:text-slate-700 focus-visible:border-teal-700 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-teal-700/25"
+        type="text"
+        formControlName="lastname"
+        autocomplete="family-name"
+      />
+      @if (form.controls.lastname.touched && form.controls.lastname.invalid) {
+        <small class="font-bold text-[#b42318]">กรุณากรอกสกุล</small>
+      }
+    </label>
+
+    <label class="grid gap-2 font-bold text-slate-700">
+      <span>วันเกิด</span>
+      <input
+        class="w-full rounded-lg border border-slate-400 bg-white px-3 py-[11px] font-medium text-[#172033] disabled:bg-slate-50 disabled:text-slate-700 focus-visible:border-teal-700 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-teal-700/25"
+        type="date"
+        formControlName="birthdate"
+      />
+      @if (form.controls.birthdate.touched && form.controls.birthdate.invalid) {
+        <small class="font-bold text-[#b42318]">กรุณาเลือกวันเกิด</small>
+      }
+    </label>
+
+    <label class="grid gap-2 font-bold text-slate-700">
+      <span>อายุ</span>
+      <input
+        class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-[11px] font-medium text-[#172033]"
+        type="text"
+        [value]="ageText()"
+        readonly
+        aria-label="อายุเป็นปี"
+      />
+    </label>
+
+    <label class="grid gap-2 font-bold text-slate-700 sm:col-span-2">
+      <span>ที่อยู่</span>
+      <textarea
+        class="w-full rounded-lg border border-slate-400 bg-white px-3 py-[11px] font-medium text-[#172033] disabled:bg-slate-50 disabled:text-slate-700 focus-visible:border-teal-700 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-teal-700/25"
+        rows="4"
+        formControlName="address"
+        autocomplete="street-address"
+      ></textarea>
+      @if (form.controls.address.touched && form.controls.address.invalid) {
+        <small class="font-bold text-[#b42318]">กรุณากรอกที่อยู่</small>
+      }
+    </label>
+
+    <footer class="flex justify-end gap-3 pt-2 sm:col-span-2">
+      <button
+        type="button"
+        class="min-h-[42px] cursor-pointer rounded-lg border border-slate-300 bg-white px-4 font-extrabold text-[#172033] hover:border-teal-700 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-teal-700/30"
+        (click)="closeDialog.emit()"
+      >
+        ยกเลิก
+      </button>
+      @if (!isViewMode()) {
+        <button
+          type="submit"
+          class="min-h-[42px] cursor-pointer rounded-lg border border-transparent bg-teal-700 px-4 font-extrabold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-teal-700/30"
+          [disabled]="saving()"
+        >
+          {{ saving() ? 'กำลังบันทึก...' : 'บันทึก' }}
+        </button>
+      }
+    </footer>
+  </form>
+</section>

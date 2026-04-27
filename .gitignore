@@ -38,6 +38,11 @@ testem.log
 /typings
 __screenshots__/
 
+# Generated presentation workspace
+/presentation-output/*
+!/presentation-output/output/
+!/presentation-output/output/**
+
 # System files
 .DS_Store
 Thumbs.db
